@@ -16,7 +16,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 "Be Vietn
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--v);outline-offset:3px;border-radius:6px}
 h1,h2,h3{font-family:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;margin:0;letter-spacing:-.035em;line-height:1.05}
-.w{width:min(1180px,calc(100% - 40px));margin:0 auto}
+.w{width:min(1180px,calc(100% - 40px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));margin:0 auto}
 #bar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--v),var(--s),var(--a));z-index:60}
 #spot{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(520px circle at var(--mx,50%) var(--my,30%),var(--glow),transparent 70%)}
 .grid-bg{position:absolute;inset:0;z-index:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%)}
@@ -36,9 +36,9 @@ header{position:sticky;top:0;z-index:50;background:var(--hdr);backdrop-filter:bl
 .btn.p{color:#fff;background:linear-gradient(120deg,var(--v),#3d6bff 60%,var(--s));box-shadow:0 12px 30px -8px var(--v)}
 .btn.p::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:sheen 3.8s infinite}
 .btn.g{border-color:var(--line);background:var(--card)}
-.btn:hover{transform:translateY(-3px)}
+.btn:active{transform:scale(.97)}@media (hover:hover){.btn:hover{transform:translateY(-3px)}}
 @keyframes sheen{0%,55%{left:-60%}100%{left:130%}}
-.menu{display:none}
+.menu{display:none}.navc{display:none}
 .hero{position:relative;padding:76px 0 70px;overflow:hidden;isolation:isolate}
 .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;z-index:0;animation:float 14s ease-in-out infinite}
 .b1{width:420px;height:420px;background:var(--v);top:-120px;left:-100px}.b2{width:360px;height:360px;background:var(--s);right:-80px;top:80px;animation-delay:-5s;opacity:.35}.b3{width:300px;height:300px;background:var(--a);bottom:-140px;left:40%;animation-delay:-9s;opacity:.22}
@@ -47,7 +47,7 @@ header{position:sticky;top:0;z-index:50;background:var(--hdr);backdrop-filter:bl
 .pill{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13px;color:var(--mut);font-weight:500}
 .dot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 #22c55e;animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
-h1{font-size:clamp(42px,6.4vw,82px);font-weight:800;margin:22px 0 20px}
+h1{font-size:clamp(36px,6.4vw,82px);font-weight:800;margin:22px 0 20px}
 .rot{display:inline-block;color:var(--v);position:relative;white-space:nowrap}
 .rot::after{content:"";position:absolute;left:0;right:0;bottom:-.06em;height:.1em;border-radius:9px;background:linear-gradient(90deg,var(--v),var(--s));animation:uline 3s infinite}
 @keyframes uline{0%{transform:scaleX(0);transform-origin:left}45%{transform:scaleX(1);transform-origin:left}55%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
@@ -79,7 +79,7 @@ h2{font-size:clamp(32px,4.4vw,54px);font-weight:800;max-width:620px}
 .sh p{max-width:420px;margin:0;color:var(--mut)}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}.rv.in{opacity:1;transform:none}
 .sp{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--card);border-radius:24px}
-.sp::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--x,50%) var(--y,0%),var(--glow),transparent 65%);opacity:0;transition:opacity .3s}.sp:hover::before{opacity:1}
+.sp::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--x,50%) var(--y,0%),var(--glow),transparent 65%);opacity:0;transition:opacity .3s}.sp:hover::before,.sp:active::before{opacity:1}
 .sp>*{position:relative}
 .why{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:18px}
 .why .sp{padding:30px}.why .big{grid-row:span 1;background:linear-gradient(140deg,#2a1f8f,#4a35d8 55%,#2b8bd9);color:#fff;border:0}
@@ -95,13 +95,13 @@ h2{font-size:clamp(32px,4.4vw,54px);font-weight:800;max-width:620px}
 .go{display:inline-flex;align-items:center;gap:10px;font-weight:600}.go b{width:42px;height:42px;border-radius:50%;background:#fff;color:#12163a;display:grid;place-items:center;transition:transform .25s}.pc:hover .go b{transform:translateX(6px) rotate(-45deg)}
 .go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .sv{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.sv .sp{padding:30px;transition:transform .25s,border-color .25s}.sv .sp:hover{transform:translateY(-6px);border-color:var(--v)}
+.sv .sp{padding:30px;transition:transform .25s,border-color .25s}@media (hover:hover){.sv .sp:hover{transform:translateY(-6px);border-color:var(--v)}}.sv .sp:active{border-color:var(--v)}
 .sv h3{font-size:23px;margin-bottom:10px}.sv p{margin:0 0 20px;color:var(--mut);font-size:15px}
 .sv ul{list-style:none;margin:0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:9px;font-size:14px}.sv li{display:flex;gap:10px;align-items:center}.sv li::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--glow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4.5 8.3 2.3 2.3 4.6-4.8' fill='none' stroke='%238f7bff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/cover}
 .pr{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .pr::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:var(--line)}
 .pr::after{content:"";position:absolute;left:0;top:27px;height:2px;width:calc(var(--p,0)*100%);background:linear-gradient(90deg,var(--v),var(--s))}
-.st{position:relative}.st .n{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid var(--line);font:800 20px "Bricolage Grotesque",sans-serif;margin-bottom:20px;transition:.4s}
+.st{position:relative;z-index:1}.st .n{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid var(--line);font:800 20px "Bricolage Grotesque",sans-serif;margin-bottom:20px;transition:.4s}
 .st.in .n{background:var(--v);border-color:var(--v);color:#fff;box-shadow:0 0 0 8px var(--glow)}
 .st h3{font-size:20px;margin-bottom:8px}.st p{margin:0;color:var(--mut);font-size:14.5px}
 .faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:start}
@@ -119,9 +119,9 @@ details p{margin:0 0 20px;color:var(--mut);max-width:560px;animation:dn .4s}@key
 .c strong{display:block;font-size:14px;line-height:1.25}.c span span{display:block;font-size:12px;color:#cdd3ff;margin-top:2px;word-break:break-word}
 footer{position:relative;z-index:1;margin-top:90px;border-top:1px solid var(--line);padding:30px 0 34px;color:var(--mut);font-size:13px}
 .fr{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-@media (max-width:900px){.hg,.faq,.ct{grid-template-columns:1fr}.why,.sv,.pf{grid-template-columns:1fr}.pr{grid-template-columns:1fr 1fr;row-gap:34px}.pr::before,.pr::after{display:none}.sh{display:block}.sh p{margin-top:14px}.f1{left:-8px}.f2{right:-8px}.con{transform:none!important}
+@media (max-width:900px){.hg,.faq,.ct{grid-template-columns:1fr}.why,.sv,.pf{grid-template-columns:1fr}.pr{grid-template-columns:1fr;row-gap:30px}.pr::before{left:27px;right:auto;top:0;bottom:0;width:2px;height:auto}.pr::after{left:27px;top:0;width:2px;height:calc(var(--p,0)*100%)}.st{display:grid;grid-template-columns:56px 1fr;column-gap:18px;align-items:start}.st .n{grid-row:span 2;margin:0}.navc{display:block}.ic{width:44px;height:44px}.sh{display:block}.sh p{margin-top:14px}.f1{left:-8px}.f2{right:-8px}.con{transform:none!important}
 .menu{display:grid}.links{position:absolute;left:14px;right:14px;top:calc(70px + env(safe-area-inset-top,0px));display:none;flex-direction:column;align-items:stretch;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 40px rgba(0,0,30,.25)}.links.open{display:flex}.links a{padding:12px 14px}section{padding-top:80px}}
-@media (max-width:480px){.cl{grid-template-columns:1fr}.pr{grid-template-columns:1fr}.kp b{font-size:18px}.hero{padding-top:50px}}
+@media (max-width:480px){.cl{grid-template-columns:1fr}.kp b{font-size:18px}.kp div{padding:10px 8px}.hero{padding-top:50px}.tools .btn{display:none}.fl{font-size:11px;padding:7px 10px}.f1{top:74px}.f2{bottom:52px}.ct{border-radius:24px}.pc{min-height:290px;padding:26px}.pc h3{font-size:36px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.ln,.ln2{stroke-dashoffset:0}.area{opacity:1}}
 </style>
 </head>
@@ -131,7 +131,7 @@ footer{position:relative;z-index:1;margin-top:90px;border-top:1px solid var(--li
 <div class="w nav">
 <a class="brand" href="#top" aria-label="Tài Nguyễn, về đầu trang"><span class="logo"><b>TN</b></span>Tài Nguyễn</a>
 <nav class="links" id="nav" aria-label="Điều hướng chính">
-<a href="#gioi-thieu">Giới thiệu</a><a href="#nen-tang">Nền tảng</a><a href="#dich-vu">Dịch vụ</a><a href="#quy-trinh">Quy trình</a><a href="#hoi-dap">Hỏi đáp</a>
+<a href="#gioi-thieu">Giới thiệu</a><a href="#nen-tang">Nền tảng</a><a href="#dich-vu">Dịch vụ</a><a href="#quy-trinh">Quy trình</a><a href="#hoi-dap">Hỏi đáp</a><a class="navc" href="#lien-he">Liên hệ</a>
 </nav>
 <div class="tools">
 <button class="ic" id="theme" type="button" aria-label="Đổi giao diện sáng tối"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
